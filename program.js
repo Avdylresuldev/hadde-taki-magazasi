@@ -46,13 +46,15 @@
   // Dosyayı panoya girecek işlere çevirir. Anlamadığını atmaz, nedeniyle birlikte ayrı listeler.
   function siparisCevir(satirlar, urunler, eldekiler) {
     const kanal = kanalBul(satirlar[0]); if (!kanal) return { kanal: null, isler: [], sorun: [], tekrar: 0 };
-    const isler = [], sorun = []; let tekrar = 0; const var_ = new Set(eldekiler || []);
+    const isler = [], sorun = []; let tekrar = 0; const var_ = new Set(eldekiler || []), kacinci = {};
     for (const r of satirlar) {
       const sh = kanal === 'Shopify';
       const dis = sh ? r.Name : r['Order ID'], sku = sh ? r['Lineitem sku'] : r.SKU;
       const not = sh ? r.Notes : ((r.Variations || '').match(/Personali[sz]ation:\s*([^,]*)/i) || [])[1];
       const tarih = new Date(sh ? String(r['Created at']).slice(0, 10) + 'T00:00:00' : r['Sale Date']);
-      const anahtar = kanal + dis + sku;
+      // Aynı siparişte aynı üründen birden çok satır olabilir (iki künye, iki ayrı isim): her satır ayrı sayılır
+      const kok_ = kanal + dis + sku, n = kacinci[kok_] = (kacinci[kok_] || 0) + 1;
+      const anahtar = n > 1 ? kok_ + '#' + n : kok_;
       if (var_.has(anahtar)) { tekrar++; continue; }
       const c = skuCoz(sku, urunler); const adet = Number(sh ? r['Lineitem quantity'] : r.Quantity);
       const neden = c.hata || (!Number.isInteger(adet) || adet < 1 ? 'adet' : isNaN(tarih) ? 'tarih' : c.u.yazi && (not || '').length > c.u.yazi ? 'uzun' : null);

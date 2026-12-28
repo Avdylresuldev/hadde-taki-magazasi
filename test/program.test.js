@@ -32,6 +32,15 @@ test('aynı dosya ikinci kez eklenmez', () => {
   assert.equal(iki.tekrar, 2);
 });
 
+test('aynı siparişte aynı künyeden iki tane varsa ikisi de panoya girer', () => {
+  const c = P.csvOku('Name,Created at,Lineitem quantity,Lineitem sku,Notes,Shipping Country\n#1,2027-01-11,1,LEVHA-PARLAK-50,Ada,US\n#1,2027-01-11,1,LEVHA-PARLAK-50,Ece,US');
+  const ilk = P.siparisCevir(c, U, []);
+  assert.deepEqual(ilk.isler.map((i) => i.yazi), ['Ada', 'Ece']);
+  assert.equal(ilk.tekrar, 0);
+  const iki = P.siparisCevir(c, U, ilk.isler.map((i) => i.anahtar));
+  assert.deepEqual([iki.isler.length, iki.tekrar], [0, 2]);
+});
+
 test('başka bir dosya reddedilir', () => {
   assert.equal(P.siparisCevir(P.csvOku('ad,soyad\na,b'), U, []).kanal, null);
   assert.equal(P.siparisCevir([], U, []).kanal, null);

@@ -52,7 +52,7 @@ Düz HTML, CSS ve JavaScript. Kurulum, sunucu ve anahtar istemez. Kayıtlar yaln
 node --test
 ```
 
-16 test var: parmak çevresinden ölçü bulma, hafta sonunu atlayan teslim tarihi, bozuk ve tekrar eden siparişler, ilan sınırları.
+17 test var: parmak çevresinden ölçü bulma, hafta sonunu atlayan teslim tarihi, bozuk ve tekrar eden siparişler, ilan sınırları.
 
 ## Bilmen gerekenler
 
