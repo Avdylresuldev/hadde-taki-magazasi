@@ -32,8 +32,12 @@
   function haber(m) { const h = $('.haber'); h.textContent = m; h.classList.add('acik'); clearTimeout(haberZaman); haberZaman = setTimeout(() => h.classList.remove('acik'), 2600); }
 
   /* Parçalar */
-  const parca = (u, i) => `<a class="parca" href="#/piece/${u.id}"><div class="parca-foto">${resim(u.id, u.yuzeyler[0], u.kisa[dil], `sizes="(max-width:60rem) 50vw, ${i < 2 ? 55 : 32}vw"` + (i > 1 ? ' loading="lazy"' : ''))}</div>
+  const parca = (u, i) => {
+    const alt = u.yuzeyler.includes('vermeil') ? 'vermeil' : '', boy = `sizes="(max-width:60rem) ${i ? 50 : 100}vw, ${i ? 25 : 50}vw"`;
+    return `<a class="parca" href="#/piece/${u.id}"><div class="parca-foto">${resim(u.id, u.yuzeyler[0], u.kisa[dil], boy + (i > 1 ? ' loading="lazy"' : ''))}${alt ? resim(u.id, alt, '', `class="arka" ${boy} loading="lazy"`) : ''}</div>
     <div class="parca-yazi"><h3>${u.ad}</h3><span class="fiyat">${usd(u.fiyat)}</span><p>${u.kisa[dil]}</p></div></a>`;
+  };
+  const cekim = (ad, id, yazi) => `<a class="cekim" href="#/piece/${id}"><img src="img/${ad}-1200.webp" srcset="img/${ad}-700.webp 700w, img/${ad}-1200.webp 1200w" sizes="(max-width:60rem) 100vw, 50vw" alt="${kacis(yazi)}" loading="lazy" width="1200" height="1500"><span>${yazi}</span></a>`;
   const suzgec = (tur) => `<div class="suz">${['hepsi', 'ring', 'pendant', 'other'].map((t) => `<a href="#/shop/${t}" ${t === tur ? 'aria-current="true"' : ''}>${Y()[t]}</a>`).join('')}</div>`;
 
   /* Yüzey değişince eski fotoğrafın üstüne yenisi gelir, bir ışık geçer */
@@ -56,8 +60,49 @@
     k.style.setProperty('--kb', Math.min(kutu.clientWidth * 0.085, 60 * en / w));
   }
 
-  /* Banka kartıyla yüzük ölçüsü */
+  /* Yüzük ölçüsü: parmağı metreyle ölçerek ya da uyan bir yüzükle */
   function olcek(kap, secince) {
+    const y = Y();
+    kap.innerHTML = `<fieldset class="olcek-yol"><legend class="gizli">${y.olcuYol}</legend><div class="secim duz">${[['metre', y.yolM], ['yuzuk', y.yolY]].map(([v, t], i) => `<label><input class="gizli" type="radio" name="olcek-yol" value="${v}" ${i ? '' : 'checked'}><span>${t}</span></label>`).join('')}</div></fieldset><div class="olcek-ic"></div>`;
+    const ic = $('.olcek-ic', kap);
+    $$('[name=olcek-yol]', kap).forEach((r) => { r.onchange = () => (r.value === 'metre' ? metreyle : yuzukle)(ic, secince); });
+    metreyle(ic, secince);
+  }
+
+  const METRE = { x: 32, cm: 52 }; // çizimdeki metrenin başı ve 1 cm'nin eni
+  function metreCizim() {
+    const c = [...Array(41)].map((_, i) => `<path d="M${METRE.x + i * METRE.cm / 5} 232v${i % 5 ? 9 : 18}"/>`).join('');
+    const n = [...Array(9)].map((_, i) => `<text x="${METRE.x + i * METRE.cm}" y="273">${i}</text>`).join('');
+    return `<svg viewBox="0 0 480 290" aria-hidden="true"><g class="parmak"><path class="ten" d="M-46 176V52a46 46 0 0 1 92 0V176"/><path class="cizgi" d="M-23 50V34a23 23 0 0 1 46 0V50a23 12 0 0 1-46 0ZM-26 92q26 9 52 0M-22 101q22 7 44 0"/></g>
+      <g class="sarili"><path class="serit" d="M-49 128q49 19 98 0v22q-49 19-98 0Z"/><path class="cizgi" d="M-36 133v9M-18 137v14M0 138v9M18 137v14M36 133v9"/></g>
+      <rect class="zemin" x="20" y="232" width="440" height="50" rx="2"/><rect class="dolu" x="${METRE.x}" y="232" height="50"/><g class="cizgi">${c}</g><g class="rakam">${n}</g><g class="uc"><path d="M0 220V282"/><text y="211"></text></g></svg>`;
+  }
+  function metreyle(kap, secince) {
+    const y = Y();
+    kap.innerHTML = `<div class="olcek-duzen"><div class="adim"><ol class="olcek-adim">${[y.metre1, y.metre2, y.metre3].map((t) => `<li>${t}</li>`).join('')}</ol>
+      <div class="alan"><label for="k-cm">${y.cmE}</label><div class="cm-alan"><button type="button" class="kare" data-a="-1" aria-label="${y.cmA}">−</button><input type="text" id="k-cm" inputmode="decimal" autocomplete="off" maxlength="7" value="${(5.4).toLocaleString(dil)}"><button type="button" class="kare" data-a="1" aria-label="${y.cmC}">+</button></div></div></div>
+      <div class="adim"><div class="cizim metre">${metreCizim()}</div></div></div>
+      <p class="sonuc" aria-live="polite"></p>${secince ? `<button type="button" class="dugme">${y.olcuK}</button>` : ''}`;
+    const alan = $('#k-cm', kap), b = $('.dugme', kap); let sonuc = null;
+    const yaz = (n) => n.toLocaleString(dil, { maximumFractionDigits: 2 });
+    function ciz() {
+      const cm = H.cevreOku(alan.value); sonuc = cm === null ? null : H.cevredenOlcu(cm);
+      const tamam = !!sonuc && !sonuc.disinda;
+      $('.sonuc', kap).innerHTML = !sonuc ? y.cmBos : sonuc.disinda ? y.cmX(yaz(H.CEVRE[0]), yaz(H.CEVRE[1])) : `${y.olcuS(sonuc.olcu)}<small>${y.cmS(yaz(cm), yaz(sonuc.cap))}</small>`;
+      if (b) b.disabled = !tamam;
+      if (cm === null) return;
+      const g = Math.max(0, Math.min(8, cm)), e = Math.max(0.8, Math.min(1.25, cm / 5.6));
+      $('.parmak', kap).setAttribute('transform', `translate(240 0) scale(${e} 1)`); $('.sarili', kap).setAttribute('transform', `translate(240 0) scale(${e} 1)`);
+      $('.dolu', kap).setAttribute('width', g * METRE.cm); $('.uc', kap).setAttribute('transform', `translate(${METRE.x + g * METRE.cm} 0)`); $('.uc text', kap).textContent = yaz(cm) + ' cm';
+    }
+    alan.oninput = ciz;
+    $$('.kare', kap).forEach((k) => { k.onclick = () => { const cm = H.cevreOku(alan.value) ?? 5.4; alan.value = yaz(Math.max(3, Math.min(9, Math.round(cm * 10 + +k.dataset.a) / 10))); ciz(); }; });
+    ciz();
+    if (b) b.onclick = () => secince(sonuc.olcu);
+  }
+
+  /* Evde uyan bir yüzük varsa: ekrandaki daire banka kartıyla mm'ye çevrilir */
+  function yuzukle(kap, secince) {
     const y = Y(); let d = kartPx / H.KART_EN * 17.3;
     kap.innerHTML = `<div class="olcek-duzen">
       <div class="adim"><p>${y.olcu1}</p><div class="cizim"><div class="kart"></div></div><label class="gizli" for="k-kart">${y.kartE}</label><input id="k-kart" type="range" min="220" max="420" step="1" value="${kartPx}"></div>
@@ -80,20 +125,26 @@
   /* Ana sayfa */
   function anaSayfa() {
     const y = Y(), lale = urun('lale');
-    SAYFA.innerHTML = `<section class="giris"><div class="giris-yazi"><h1>${y.girisB}</h1><p>${y.girisY}</p><a class="dugme acik" href="#/shop/hepsi">${y.girisD}</a></div>
-      <div class="giris-foto"><img src="img/hadde-1920.webp" srcset="img/hadde-960.webp 960w, img/hadde-1920.webp 1920w" sizes="100vw" alt="" fetchpriority="high"></div></section>
+    const vitrin = [...URUNLER.map(parca)];
+    vitrin.splice(5, 0, cekim('cekim-nar', 'nar', y.cekimNar));
+    vitrin.push(`<a class="kare-yazi" href="#/" id="olcu-git"><h3>${y.olcuB}</h3><span class="telli">${y.olcuGit}</span></a>`);
+    SAYFA.innerHTML = `<section class="giris"><img src="img/vitrin-2400.webp" srcset="img/vitrin-1200.webp 1200w, img/vitrin-2400.webp 2400w" sizes="100vw" alt="${kacis(lale.kisa[dil])}" fetchpriority="high" width="2400" height="1350">
+      <div class="giris-yazi"><h1>${y.girisB}</h1><p>${y.girisY}</p><a class="telli" href="#/shop/hepsi">${y.girisD}</a></div></section>
+    <section class="vitrin"><div class="bas"><h2>${y.parcaB}</h2>${suzgec('hepsi')}</div><div class="parcalar karma">${vitrin.join('')}</div></section>
+    <section class="ad"><img src="img/hadde-1920.webp" srcset="img/hadde-960.webp 960w, img/hadde-1920.webp 1920w" sizes="100vw" alt="" loading="lazy" width="1920" height="1080"><div><h2>${y.adB}</h2><p>${y.adY}</p></div></section>
     <div class="akis">
-      <section class="bolum"><div class="bas"><h2>${y.parcaB}</h2>${suzgec('hepsi')}</div><div class="parcalar karma">${URUNLER.map(parca).join('')}</div></section>
-      <section class="bolum koyu"><div class="yuzey-duzen"><div class="sahne">${resim('lale', 'oksit', lale.kisa[dil], 'data-k="laleoksit" sizes="60vw" loading="lazy"')}</div>
-        <div><h2>${y.yuzeyB}</h2><p style="margin-top:1rem">${y.yuzeyY}</p><div class="yuzeyler" role="radiogroup" aria-label="${y.yuzey}">${YUZEY.map((k, i) => `<label><input class="gizli" type="radio" name="ana-yuzey" value="${k}" ${i ? '' : 'checked'}><span class="pul ${k}"></span><b>${y[k]}</b><small>${y[k + 'Y']}</small></label>`).join('')}</div>
-        <a class="dugme acik" id="yuzey-git" href="#/piece/lale/oksit">${y.buYuzey}</a></div></div></section>
-      <section class="bolum"><div class="bas"><h2>${y.yaziB}</h2></div><div class="kunye"><img src="img/kunye-1600.webp" alt="${kacis(urun('levha').kisa[dil])}" loading="lazy" width="1600" height="840"><span class="kazi" aria-hidden="true"></span></div>
-        <div class="yazi-alan"><div class="alan"><label for="ana-yazi">${y.yaziE}</label><input type="text" id="ana-yazi" maxlength="14" autocomplete="off" value="${kacis(y.yaziO)}"><small></small></div><div><p>${y.yaziY}</p><p style="margin-top:1.2rem"><a class="dugme" id="yazi-git" href="#/piece/levha">${y.yaziD}</a></p></div></div></section>
-      <section class="bolum koyu"><div class="bas"><h2>${y.olcuB}</h2></div><div id="ana-olcek"></div></section>
+      <section class="yuzey-duzen koyu"><div class="sahne">${resim('lale', 'oksit', lale.kisa[dil], 'data-k="laleoksit" sizes="(max-width:60rem) 100vw, 58vw" loading="lazy"')}</div>
+        <div class="yuzey-yazi"><h2>${y.yuzeyB}</h2><p style="margin-top:1rem">${y.yuzeyY}</p><div class="yuzeyler" role="radiogroup" aria-label="${y.yuzey}">${YUZEY.map((k, i) => `<label><input class="gizli" type="radio" name="ana-yuzey" value="${k}" ${i ? '' : 'checked'}><span class="pul ${k}"></span><b>${y[k]}</b><small>${y[k + 'Y']}</small></label>`).join('')}</div>
+        <a class="telli" id="yuzey-git" href="#/piece/lale/oksit">${y.buYuzey}</a></div></section>
+      <section class="yazi-bolum"><div class="kunye"><img src="img/kunye-1600.webp" alt="${kacis(urun('levha').kisa[dil])}" loading="lazy" width="1600" height="840"><span class="kazi" aria-hidden="true"></span></div>
+        <div class="yazi-alan"><h2>${y.yaziB}</h2><div class="alan"><label for="ana-yazi">${y.yaziE}</label><input type="text" id="ana-yazi" maxlength="14" autocomplete="off" value="${kacis(y.yaziO)}"><small></small></div><div><p>${y.yaziY}</p><p style="margin-top:1.2rem"><a class="telli" id="yazi-git" href="#/piece/levha">${y.yaziD}</a></p></div></div></section>
+      <section class="cekimler">${cekim('cekim-lale', 'lale', y.cekimLale)}${cekim('cekim-hilal', 'hilal', y.cekimHilal)}</section>
+      <section class="bolum koyu" id="olcu-bolum"><div class="bas"><h2>${y.olcuB}</h2></div><div id="ana-olcek"></div></section>
       <section class="bolum"><div class="bas"><h2>${y.nasilB}</h2><p style="max-width:30ch">${y.nasilY}</p></div>
         <ol class="adimlar">${['dokum', 'tesviye', 'yuzey', 'kontrol'].map((f, i) => `<li><img src="img/is-${f}-900.webp" alt="" loading="lazy" width="900" height="1125"><h3>${y['n' + (i + 1)]}</h3><p>${y['n' + (i + 1) + 'Y']}</p></li>`).join('')}</ol>
-        <div class="program-tanit"><h2>${y.tezgahB}</h2><div><p>${y.tezgahY}</p><a class="dugme" href="#/workshop">${y.tezgahD}</a></div></div></section>
+        <div class="program-tanit"><h2>${y.tezgahB}</h2><div><p>${y.tezgahY}</p><a class="telli" href="#/workshop">${y.tezgahD}</a></div></div></section>
     </div>`;
+    $('#olcu-git').onclick = (e) => { e.preventDefault(); $('#olcu-bolum').scrollIntoView(); };
     $$('[name=ana-yuzey]').forEach((r) => { r.onchange = () => { sahneDegis($('.sahne'), 'lale', r.value, lale.kisa[dil]); $('#yuzey-git').href = '#/piece/lale/' + r.value; }; });
     const kutu = $('.kunye'), alan = $('#ana-yazi');
     const yaz = () => { const t = H.yaziTemizle(alan.value, 14); if (t !== alan.value) alan.value = t; kaziYaz(kutu, t); $('.alan small').textContent = y.yaziK(14 - t.length); $('#yazi-git').href = '#/piece/levha/parlak/' + encodeURIComponent(t.trim()); };
@@ -104,7 +155,7 @@
   function magaza(tur) {
     const l = tur === 'hepsi' ? URUNLER : URUNLER.filter((u) => u.tur === tur);
     if (!l.length) return yok();
-    SAYFA.innerHTML = `<section class="bolum" style="padding-top:clamp(2rem,4vw,4rem);--kalin:4px"><div class="bas"><h1>${Y()[tur]}</h1>${suzgec(tur)}</div><div class="parcalar ${l.length > 6 ? 'karma' : ''}">${l.map(parca).join('')}</div></section>`;
+    SAYFA.innerHTML = `<section class="vitrin ust-bosluk"><div class="bas"><h1>${Y()[tur]}</h1>${suzgec(tur)}</div><div class="parcalar ${l.length % 2 ? 'tek' : ''}" style="--s:${Math.min(4, l.length)}">${l.map((x, i) => parca(x, i + 1)).join('')}</div></section>`;
   }
 
   /* Ürün sayfası */
@@ -121,7 +172,7 @@
       ${olcuHtml}${u.yazi ? `<div class="alan" style="margin-top:2rem"><label for="yazi">${y.yaziU}</label><input type="text" id="yazi" maxlength="${u.yazi}" autocomplete="off" value="${kacis(yazi)}"><small></small></div>` : ''}
       <div class="ekle-satir"><button class="dugme" type="submit"></button><p class="bilgi" id="hazir"></p></div></form>
       <div class="uzun"><p>${u.uzun[dil]}</p><p class="bilgi" style="margin-top:.8rem">${y.gram(u.gram)}</p></div></div></article>
-      <section class="diger"><h2>${y.digerB}</h2><div class="parcalar">${URUNLER.filter((x) => x.id !== id).sort((a, b) => (b.tur === u.tur) - (a.tur === u.tur)).slice(0, 3).map((x) => parca(x, 9)).join('')}</div></section>`;
+      <section class="diger"><h2>${y.digerB}</h2><div class="parcalar">${URUNLER.filter((x) => x.id !== id).sort((a, b) => (b.tur === u.tur) - (a.tur === u.tur)).slice(0, 4).map((x) => parca(x, 9)).join('')}</div></section>`;
     const f = $('form', SAYFA), sahne = $('.sahne', SAYFA);
     const sec = () => ({ yuzey: f.elements.yuzey.value, olcu: f.elements.olcu ? f.elements.olcu.value : '', yazi: u.yazi ? H.yaziTemizle($('#yazi').value, u.yazi) : '' });
     function yenile() {

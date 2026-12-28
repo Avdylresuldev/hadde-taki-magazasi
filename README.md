@@ -1,10 +1,14 @@
 # Hadde: takı mağazası ve atölye programı
 
-El yapımı gümüş ve altın takı satan markalar için hazırladığım örnek çalışma. Bir tarafında müşterinin gezdiği mağaza, diğer tarafında atölyenin kullandığı program var. Marka uydurma, burada satış yapılmıyor.
+[![Hadde ana sayfa](img/vitrin-1200.webp)](https://avdylresuldev.github.io/hadde-taki-magazasi/)
+
+**[Siteyi aç](https://avdylresuldev.github.io/hadde-taki-magazasi/)**, sağ üstten Türkçeye geçebilirsin. **[Videoyu izle](https://avdylresuldev.github.io/hadde-taki-magazasi/tanitim.mp4)**, bir buçuk dakika, Türkçe sesli ve altyazılı.
+
+Bir yüzük atölyede saatlerce elle işleniyor, sonra internette küçücük bir fotoğrafla kendini anlatmaya çalışıyor. El yapımı takı satan markalar için baştan sona bir çözüm hazırladım: bir tarafında müşterinin gezdiği mağaza, diğer tarafında atölyenin kullandığı program var.
+
+Marka uydurma, burada satış yapılmıyor. Site ve program gerçekten çalışıyor.
 
 *A concept jewelry store with the workshop program behind it. The brand is invented and nothing is for sale.*
-
-**[Siteyi aç](https://avdylresuldev.github.io/hadde-taki-magazasi/)**, sağ üstten Türkçeye geçebilirsin.
 
 ## Başka işleriniz varsa onları da bağlarım
 
@@ -23,7 +27,7 @@ Stok, kargo ve mesaj bağlantıları bu örnekte yok, sizin işinize göre eklen
 ## Mağaza
 
 - **Yüzey seçimi.** Yüzükler oksitli, parlak, altın vermeil ya da siyah rodyum olabiliyor. Fotoğraf, fiyat ve teslim tarihi birlikte değişir.
-- **Kartla yüzük ölçüsü.** Müşteri banka kartını ekrana dayar, çerçeveyi karta eşitler, sonra taktığı yüzüğü dairenin üstüne koyar. Program Türkiye ve ABD ölçüsünü söyler. Amaç, yanlış ölçü yüzünden gelen iadeleri azaltmak.
+- **Evde yüzük ölçüsü.** Müşteri metreyi ya da bir ipi parmağına sarar, kaç santimetre geldiğini yazar. Program Türkiye ve ABD ölçüsünü söyler. Evde uyan bir yüzüğü varsa onu ekranda banka kartı yardımıyla da ölçebilir. Amaç, yanlış ölçü yüzünden gelen iadeleri azaltmak.
 - **Canlı yazı.** Künyeye yazılacak isim, satın almadan önce levhanın üstünde görünür.
 - İngilizce ve Türkçe, telefonda da çalışır.
 
@@ -48,18 +52,19 @@ Düz HTML, CSS ve JavaScript. Kurulum, sunucu ve anahtar istemez. Kayıtlar yaln
 node --test
 ```
 
-14 test var: ölçü çevirme, hafta sonunu atlayan teslim tarihi, bozuk ve tekrar eden siparişler, ilan sınırları.
+16 test var: parmak çevresinden ölçü bulma, hafta sonunu atlayan teslim tarihi, bozuk ve tekrar eden siparişler, ilan sınırları.
 
 ## Bilmen gerekenler
 
 - Sipariş dosyaları bölümünü kendi hazırladığım örnek dosyalarla denedim. Gerçek bir mağazanın dosyasıyla denenmedi.
 - İlan metni hazır kalıplardan yazılıyor, bir yapay zeka modeline bağlı değil.
-- Ürün fotoğraflarını yapay zekayla ürettim. Atölye fotoğrafları [Pexels](https://www.pexels.com)'ten.
-- Yazı tipleri Brygada 1918 ve Hanken Grotesk, ikisi de açık lisanslı.
+- Python biliyorum, diğer projelerim Python'la çalışıyor. Bu site tarayıcıda çalıştığı için JavaScript. Kodu yapay zeka araçlarıyla birlikte yazdım ve test ettim.
+- Ürün ve model fotoğraflarını yapay zekayla ürettim, videodaki ses de bilgisayarla üretildi. Atölye fotoğrafları ve videodaki atölye görüntüleri [Pexels](https://www.pexels.com)'ten.
+- Yazı tipleri Brygada 1918 ve Hanken Grotesk, ikisi de açık lisanslı, Google Fonts'tan yükleniyor.
 
 ## İletişim
 
-Avdy, [github.com/Avdylresuldev](https://github.com/Avdylresuldev)
+Avdy, [avdystudio.com](https://avdystudio.com), [github.com/Avdylresuldev](https://github.com/Avdylresuldev)
 
 - WhatsApp, sadece mesaj: 0501 065 05 84
 - Telefonla arama: 0531 914 05 84

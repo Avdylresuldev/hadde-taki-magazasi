@@ -23,6 +23,25 @@ test('ekrandaki daire karta göre ölçülür', () => {
   assert.equal(H.olcuBul(18.1 * 5, kart).disinda, false);
 });
 
+test('parmak çevresi santimetreyle okunur', () => {
+  assert.equal(H.cevreOku('5,4'), 5.4);
+  assert.equal(H.cevreOku(' 5.4 cm '), 5.4);
+  assert.equal(H.cevreOku('54'), 5.4);
+  assert.equal(H.cevreOku('54 mm'), 5.4);
+  assert.equal(H.cevreOku('5,'), 5); // daha yazarken
+  for (const x of ['', 'beş', '-5', '5,4,1', '540']) assert.equal(H.cevreOku(x), null, x);
+});
+
+test('parmak çevresinden yüzük ölçüsü bulunur', () => {
+  assert.deepEqual([H.cevredenOlcu(5.4).olcu.us, H.cevredenOlcu(5.4).olcu.tr, H.cevredenOlcu(5.4).cap], [7, 14, 17.2]);
+  H.OLCULER.forEach((o) => {
+    const s = H.cevredenOlcu(Math.round(o.cap * Math.PI) / 10);
+    assert.equal(s.olcu.us, o.us); assert.equal(s.disinda, false);
+  });
+  assert.equal(H.cevredenOlcu(4.5).disinda, true);
+  assert.equal(H.cevredenOlcu(7.4).disinda, true);
+});
+
 test('teslim tarihi hafta sonunu saymaz', () => {
   const cuma = new Date(2027, 0, 1);
   assert.equal(H.isGunuEkle(cuma, 1).getDate(), 4);
