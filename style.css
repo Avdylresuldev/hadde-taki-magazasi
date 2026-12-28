@@ -59,9 +59,9 @@ button{cursor:pointer}
 /* Giriş */
 .giris{position:relative;background:#0c2536;color:var(--buz);overflow:hidden;display:grid;min-height:min(56rem,calc(100svh - 6.4rem));grid-template-rows:auto 1fr}
 .giris-yazi{position:relative;z-index:2;padding:clamp(2.4rem,5vw,4.6rem) var(--yan) 0;max-width:76rem}
-.giris h1{font-size:clamp(2.35rem,5.7vw,5.3rem);max-width:17ch}
+.giris h1{font-size:clamp(2.3rem,4.9vw,4.9rem);max-width:21ch}
 .giris p{margin:1.3rem 0 1.7rem;font-size:clamp(1.08rem,1.5vw,1.3rem);max-width:44ch;color:#cfdde7}
-.giris-foto{position:relative;min-height:15rem;margin-top:-3.5rem}
+.giris-foto{position:relative;min-height:17rem;margin-top:-.6rem}
 .giris-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 62%;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
 
 /* Hadde teli: her bölümde bir delikten geçer ve incelir */
