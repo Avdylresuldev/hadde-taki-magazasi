@@ -2,7 +2,7 @@
 
 [![Hadde ana sayfa](img/vitrin-1200.webp)](https://avdylresuldev.github.io/hadde-taki-magazasi/)
 
-**[Siteyi aç](https://avdylresuldev.github.io/hadde-taki-magazasi/)**, sağ üstten Türkçeye geçebilirsin. **[Videoyu izle](https://avdylresuldev.github.io/hadde-taki-magazasi/tanitim.mp4)**, bir buçuk dakika, Türkçe sesli ve altyazılı.
+**[Siteyi aç](https://avdylresuldev.github.io/hadde-taki-magazasi/)**, sağ üstten Türkçeye geçebilirsin. **[Videoyu izle](https://avdylresuldev.github.io/hadde-taki-magazasi/video.html)**, bir buçuk dakika, Türkçe sesli ve altyazılı.
 
 Bir yüzük atölyede saatlerce elle işleniyor, sonra internette küçücük bir fotoğrafla kendini anlatmaya çalışıyor. El yapımı takı satan markalar için baştan sona bir çözüm hazırladım: bir tarafında müşterinin gezdiği mağaza, diğer tarafında atölyenin kullandığı program var.
 
