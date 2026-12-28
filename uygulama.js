@@ -11,7 +11,8 @@
     oku(a, y) { try { return JSON.parse(localStorage.getItem('hadde.' + a)) ?? y; } catch { return y; } },
     yaz(a, d) { try { localStorage.setItem('hadde.' + a, JSON.stringify(d)); } catch { /* özel pencere */ } },
   };
-  let dil = kayit.oku('dil', 'en'); if (!window.YAZILAR[dil]) dil = 'en';
+  /* Adresteki ?dil=tr ya da ?dil=en, kayıtlı dilden önce gelir */
+  let dil = new URLSearchParams(location.search).get('dil') || kayit.oku('dil', 'en'); if (!['tr', 'en'].includes(dil)) dil = 'en';
   let canta = kayit.oku('canta', []), pano = kayit.oku('pano', null), kartPx = kayit.oku('kart', 324);
   const Y = () => window.YAZILAR[dil];
   const usd = (n) => new Intl.NumberFormat(dil, { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
