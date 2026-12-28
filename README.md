@@ -6,6 +6,20 @@ El yapımı gümüş ve altın takı satan markalar için hazırladığım örne
 
 **[Siteyi aç](https://avdylresuldev.github.io/hadde-taki-magazasi/)**, sağ üstten Türkçeye geçebilirsin.
 
+## Başka işleriniz varsa onları da bağlarım
+
+Bu gördüğünüz sadece başlangıç. Stok, kargo, müşteri mesajları, fatura: sizi en çok hangi iş yoruyorsa onu da bu siteye bağlarım, hepsini tek panelden yönetirsiniz.
+
+Siz sadece aklınızdakini söyleyin, sonucu ben getireyim. Teknik kısmını düşünmenize gerek yok, işin nasıl yapılacağını bulmak benim işim. Kendime güveniyorum, çünkü farklı sektörler için çalışan örnekler yaptım:
+
+- [Lojistik evrak asistanı](https://github.com/Avdylresuldev/lojistik-evrak-asistani): fatura, irsaliye ve gümrük belgesini okur, yanlışı belgenin üstünde gösterir.
+- [Hastane mesaj yönlendirici](https://github.com/Avdylresuldev/hastane-mesaj-yonlendirici): gelen mesajı ilgili birime ayırır, acil olabileceği öne alır.
+- [Gıda üretim ajanı](https://github.com/Avdylresuldev/gida-uretim-ajani): üretim kayıtlarını kontrol eder, sınırı aşan partiyi bulur.
+
+Stok, kargo ve mesaj bağlantıları bu örnekte yok, sizin işinize göre eklenir. Aklınızda ne varsa yazın: **WhatsApp 0501 065 05 84**
+
+*Have other work to connect? Stock, shipping, customer messages: I can link them to this site so you run everything from one panel. Just tell me what you have in mind and I will bring you the result.*
+
 ## Mağaza
 
 - **Yüzey seçimi.** Yüzükler oksitli, parlak, altın vermeil ya da siyah rodyum olabiliyor. Fotoğraf, fiyat ve teslim tarihi birlikte değişir.
@@ -45,4 +59,7 @@ node --test
 
 ## İletişim
 
-Avdy, [github.com/Avdylresuldev](https://github.com/Avdylresuldev). Sadece WhatsApp: 0501 065 05 84
+Avdy, [github.com/Avdylresuldev](https://github.com/Avdylresuldev)
+
+- WhatsApp, sadece mesaj: 0501 065 05 84
+- Telefonla arama: 0531 914 05 84
